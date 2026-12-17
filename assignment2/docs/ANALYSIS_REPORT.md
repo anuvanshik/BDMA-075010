@@ -70,7 +70,3 @@ Grouping comes before the minimum-volume filter and percentage calculation becau
 The [source results](../results/SOURCE_RESULTS.md) independently reconcile all 127,500 ratings and all 12,789 negative reviews. The MongoDB output still needs to be captured and compared; the source numbers in the tables are not execution screenshots.
 
 Reviews are not all orders or unique customers. Comment text is repetitive, and 2,610 negative reviews lack comments. The file cannot identify causal relationships or prove that a recommendation will work. Source authenticity and redistribution permission remain to be confirmed.
-
-## Optional visualization
-
-Use a horizontal bar chart of the five restaurant IDs against negative-review percentage, and a bar or donut chart showing count of written negative reviews by complaint category. In Atlas Charts use an unfiltered full-platform [complaint chart pipeline](../queries/02_written_complaints_chart.json); do not filter to the five restaurants. A headline rate of 10.03% provides context. Charts support the findings but do not replace runnable queries and verification evidence.
