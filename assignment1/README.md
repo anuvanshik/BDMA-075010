@@ -3,7 +3,7 @@
 **Anuvanshika Sugandh (075010)**  
 BDMA — MongoDB Basics & Data Preparation (individual)
 
-This synthetic campus library database demonstrates how books, members and loans can be organized, checked and queried in MongoDB. The objective is to help a librarian identify overdue borrowings and understand lending activity. This dataset is original synthetic data, separate from the food delivery review data used in Assignment 2.
+This synthetic campus library database demonstrates how books, members and loans can be organized, checked and queried in MongoDB. The objective is to help a librarian identify overdue borrowings and understand lending activity. 
 
 ## Dataset and design
 
