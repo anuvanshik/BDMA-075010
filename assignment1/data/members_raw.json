@@ -1,0 +1,50 @@
+[
+  {
+    "_id": "M001",
+    "display_name": "Member 01",
+    "member_type": "studnt",
+    "joined_at": "2025-09-01"
+  },
+  {
+    "_id": "M002",
+    "display_name": "Member 02",
+    "member_type": " STUDENT ",
+    "joined_at": "2025-09-02"
+  },
+  {
+    "_id": "M003",
+    "display_name": "Member 03",
+    "member_type": "student",
+    "joined_at": "2025-09-03"
+  },
+  {
+    "_id": "M004",
+    "display_name": "Member 04",
+    "member_type": "student",
+    "joined_at": "2025-09-04"
+  },
+  {
+    "_id": "M005",
+    "display_name": "Member 05",
+    "member_type": "student",
+    "joined_at": "2025-09-05"
+  },
+  {
+    "_id": "M006",
+    "display_name": "Member 06",
+    "member_type": "student",
+    "joined_at": "2025-09-06"
+  },
+  {
+    "_id": "M007",
+    "display_name": "Member 07",
+    "member_type": "staff",
+    "joined_at": "2025-09-07"
+  },
+  {
+    "_id": "M008",
+    "display_name": "Member 08",
+    "member_type": "staff",
+    "joined_at": "2025-09-08"
+  }
+]

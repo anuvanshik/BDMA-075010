@@ -1,0 +1,11 @@
+Raw counts: 12 8 28
+Category variants: 4
+Member type variants: 2
+String publication years: 1
+Clean counts: 12 8 24
+Rejected: {'R025': 'duplicate loan_id', 'R026': 'invalid loan date or date range', 'R027': 'missing required identifier', 'R028': 'broken book/member reference'}
+Active: 8 Returned: 16
+Overdue: ['L001', 'L004', 'L007', 'L010', 'L013', 'L016']
+Category totals: {'technology': 14, 'fiction': 6, 'history': 4}
+Most borrowed: [('B001', 5), ('B002', 4), ('B003', 3)]
+Source reconciliation: PASS (not live MongoDB output)
