@@ -1,7 +1,7 @@
 # Assignment 1 — Campus Library Lending
 
 **Anuvanshika Sugandh (075010)**  
-BDMA — MongoDB Basics & Data Preparation (15 marks, individual)
+BDMA — MongoDB Basics & Data Preparation (individual)
 
 This synthetic campus library database demonstrates how books, members and loans can be organized, checked and queried in MongoDB. The objective is to help a librarian identify overdue borrowings and understand lending activity. This dataset is original synthetic data, separate from the food delivery review data used in Assignment 2.
 
@@ -53,4 +53,4 @@ Keep the URI local; never commit credentials. The scripts explicitly select the 
 | Clean and validate, before/after evidence | [Cleaning log](docs/DATA_QUALITY.md), setup and validation scripts |
 | MongoDB basics and relationship-aware queries | [Query script](scripts/02_queries_and_validation.js), [expected results](results/EXPECTED_RESULTS.md) |
 
-**Execution status:** The synthetic source and expected results were checked locally; live MongoDB execution is not captured here. Run the scripts and retain genuine output before submission. AI assistance was used for dataset design, code and documentation; the student must verify the implementation and understand the queries.
+AI tools were used in parts of the coursework to support research planning, query development, debugging, documentation and report drafting. Specific use is disclosed in the relevant assignment documentation. The student remains responsible for validating data and outputs, understanding the implementation, and being able to explain and defend the submitted work.
