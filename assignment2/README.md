@@ -2,7 +2,7 @@
 
 **Student:** Anuvanshika Sugandh (075010)  
 **Course:** BDMA / Database Management Systems  
-**Assessment:** Individual, 15 marks
+**Assessment:** Individual
 
 ## Purpose
 
