@@ -48,14 +48,6 @@ The [analysis report](docs/ANALYSIS_REPORT.md) explains the metrics, logic, find
 mongosh "$MONGODB_URI" --file assignment2/scripts/run_all.js
 ```
 
-Set `MONGODB_URI` locally with the target database in the URI path before any query options (do not commit it), or use the connected Compass shell. If your collection is named differently, edit the collection name near the start of the script. Save actual output following [execution evidence instructions](results/README.md).
+## Academic integrity and AI disclosure
 
-## Visualization (optional)
-
-An Atlas Charts dashboard can use the restaurant negative-rate ranking and full-platform written complaint categories; the latter excludes missing comments. Two charts are sufficient to communicate the core findings. See [dashboard suggestions](docs/ANALYSIS_REPORT.md#optional-visualization). The assignment guidelines require runnable queries and verified results, not screenshots specifically. Actual execution output is still necessary; screenshots are optional supporting evidence.
-
-## Submission status
-
-Source-file calculations have been verified independently. MongoDB queries are prepared, but no live Compass or Atlas execution output has been captured in this repository. Confirm source URL/licence, distinguish Assignment 1, execute the queries, reconcile the outputs and retain evidence before submission.
-
-AI assistance was used to develop queries, review calculations and draft documentation. The student is responsible for checking outputs and explaining the analysis.
+AI tools were used in parts of the coursework to support research planning, query development, debugging, documentation and report drafting. Specific use is disclosed in the relevant assignment documentation. The student remains responsible for validating data and outputs, understanding the implementation, and being able to explain and defend the submitted work.
