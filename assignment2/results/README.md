@@ -1,29 +1,26 @@
-# Execution and reconciliation
+# Results and reconciliation
 
-## 1. Verify the source locally
+The result tables and CSV files in this directory contain source-derived calculations obtained by independently processing the original review JSONL file.
 
-From the repository root, with the original file saved locally:
+| Reconciliation metric | Reference total |
+| --- | ---: |
+| Review records | 127,500 |
+| Reviews rated 1–2 | 12,789 |
+| Written negative reviews | 10,179 |
+| Negative reviews without comment | 2,610 |
+
+The independent source check is reproduced by the Python standard-library script:
 
 ```bash
 python assignment2/scripts/check_source.py /path/to/reviews.jsonl
 ```
 
-This script uses only Python's standard library.
-
-## 2. Run against MongoDB
-
-Import the JSONL into `reviews_raw` in the correct database, then use Compass Aggregations or run the read-only script from the repository root:
+The read-only MongoDB script contains the validation and both analysis queries:
 
 ```bash
-mongosh "$MONGODB_URI" --file assignment2/scripts/run_all.js > assignment2/results/execution_output.txt
+mongosh "$MONGODB_URI" --file assignment2/scripts/run_all.js
 ```
 
+[Source results](SOURCE_RESULTS.md) · [Restaurant results](expected_restaurant_priority.csv) · [Complaint results](expected_platform_complaints.csv)
 
-## 3. Confirm the counts
-
-- Total documents and rating counts: 127,500.
-- Negative rating count and category counts including no comment: 12,789.
-- Written negative comments: 10,179.
-- Five restaurant rows match the expected CSV.
-- Script reconciliation reports `counts_match: true`.
-
+The reference counts are not presented as a live MongoDB execution log.

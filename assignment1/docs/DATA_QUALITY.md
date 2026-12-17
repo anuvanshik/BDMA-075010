@@ -25,6 +25,6 @@ Raw loans include 28 rows, of which 24 are accepted and four are quarantined. Th
 | Loans | 28 | 24 |
 | Quarantined loans | 0 | 4 |
 
-**Validation method:** `01_create_and_clean.js` performs normalization, deduplication and reference/date screening. `02_queries_and_validation.js` independently checks record counts, final data types, allowed category/member values, missing loan fields and relationships using `$lookup`. MongoDB's default unique _id index prevents duplicate clean identifiers. Check the live outputs against the expected totals and quarantine reasons in [results](../results/EXPECTED_RESULTS.md).
+**Validation method:** `01_create_and_clean.js` performs normalization, deduplication and reference/date screening. `02_queries_and_validation.js` independently checks record counts, final data types, allowed category/member values, missing loan fields and relationships using `$lookup`. MongoDB's default unique _id index prevents duplicate clean identifiers. The expected clean totals and quarantine reasons are documented in the [results](../results/EXPECTED_RESULTS.md).
 
-These are expected results from the synthetic source, not a claim that the MongoDB scripts have already been executed.
+The reported counts were independently derived from the synthetic source; live MongoDB execution evidence is not included in this revision.

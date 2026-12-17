@@ -1,20 +1,17 @@
-# BDMA coursework
+# BDMA Coursework
 
 **Anuvanshika Sugandh | Roll number: 075010**  
-Course: Database Management Systems / BDMA
+Database Management Systems / BDMA
 
-This repository organizes the MongoDB coursework by assignment and project.
+This repository contains my individual MongoDB assignments, covering database design, data preparation and business analysis.
 
-| Folder | Topic | Status |
+| Assignment | Domain | Scope |
 | --- | --- | --- |
-| [assignment1](assignment1/) | MongoDB Basics & Data Preparation | Synthetic campus library lending |
-| [assignment2](assignment2/) | Two business problems using food delivery reviews | Food Delivery Review Database |
-| [project](project/) | Food delivery analytics project | Materials to be added |
+| [Assignment 1](assignment1/) | Campus library lending | Synthetic dataset, document relationships, cleaning and basic MongoDB operations |
+| [Assignment 2](assignment2/) | Food delivery reviews | Restaurant dissatisfaction and complaint analysis using aggregation pipelines |
+| [Project](project/) | Food delivery analytics | Separate team project |
 
-## Assignment 1
-[Campus library lending](assignment1/README.md): original synthetic books, members and loans; document design, data preparation, runnable queries and expected results.
+The individual assignments use distinct datasets. The associated data dictionaries, scripts, analytical reports and results are organized within their respective folders.
 
-## Assignment 2
-The analysis investigates restaurant dissatisfaction and platform complaint priorities using 127,500 reviews. Start with the [assignment overview](assignment2/README.md), then see the [report](assignment2/docs/ANALYSIS_REPORT.md), [data dictionary](assignment2/docs/DATA_DICTIONARY.md), [MongoDB script](assignment2/scripts/run_all.js) and [source-file results](assignment2/results/SOURCE_RESULTS.md).
-
-Assignment 1 synthetic source records are included. Database credentials are never distributed in this public repository. See each assignment's documentation for execution instructions and academic integrity notes.
+**Reproducibility:** MongoDB connection credentials are excluded from version control.  
+**AI disclosure:** AI assistance was used for dataset design, query development and documentation.

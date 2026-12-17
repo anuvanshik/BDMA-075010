@@ -1,56 +1,79 @@
 # Assignment 1 — Campus Library Lending
 
 **Anuvanshika Sugandh (075010)**  
-BDMA — MongoDB Basics & Data Preparation (individual)
+BDMA — MongoDB Basics & Data Preparation
 
-This synthetic campus library database demonstrates how books, members and loans can be organized, checked and queried in MongoDB. The objective is to help a librarian identify overdue borrowings and understand lending activity. 
+## Background and objective
 
-## Dataset and design
+This assignment models a campus library using MongoDB to explore the relationships between catalogue titles, members and borrowing events. The objectives are to establish a consistent document model, identify data-quality issues and demonstrate basic and relationship-aware queries that support library operations.
 
-| Collection | Raw documents | Clean documents | Unit of observation |
+## Dataset and document model
+
+The dataset is an original synthetic library catalogue and borrowing register, separate from the food-delivery dataset used in Assignment 2. It contains fictional member identifiers and titles, with intentionally introduced defects to demonstrate reproducible data preparation. The analysis uses a fixed reference date of 31 January 2026 (UTC).
+
+| Entity | Source records | Valid records | Unit of observation |
 | --- | ---: | ---: | --- |
-| Books | 12 | 12 | One catalogue title |
-| Members | 8 | 8 | One fictional library member |
-| Loans | 28 | 24 | One borrowing event |
-| Loan quarantine | — | 4 | One excluded raw loan row |
+| Books | 12 | 12 | Catalogue title |
+| Members | 8 | 8 | Library member |
+| Loans | 28 | 24 | Borrowing event |
 
-[Expected clean snapshots](data/cleaned/) are independently derived reference files in Extended JSON, not a MongoDB export. The raw dataset contains deliberately introduced category/type/date/reference and duplicate issues. Clean collections preserve valid records and quarantine rejected rows. See [generation rules and schema](docs/DATABASE_DESIGN.md), [field dictionary](docs/DATA_DICTIONARY.md), and [quality report](docs/DATA_QUALITY.md).
+Books and members are separate collections referenced by loan documents through their identifiers. Shelf details are embedded within books, and borrowing, due and return dates are embedded within each loan. This avoids repeated title/member information while keeping event-specific data together.
 
-To reproduce independent source checks, run `python assignment1/scripts/check_source.py` from the repository root. See [the captured source-check output](results/source_check_output.txt).
+[Database design and sample documents](docs/DATABASE_DESIGN.md) · [Data dictionary](docs/DATA_DICTIONARY.md)
 
-## MongoDB implementation in Compass
+## Data preparation and validation
 
-1. Connect to your own MongoDB Atlas deployment or a local MongoDB server in Compass. Create/use a new database named `bdma075010_assignment1_library`. Avoid using the shared food-delivery database.
-2. Open the [setup script](scripts/01_create_and_clean.js) on GitHub, choose Raw or copy its source. Open the embedded MongoDB Shell (mongosh) in Compass, paste the **entire script**, and run it. It creates collections, inserts the three raw datasets, normalizes types and labels, creates clean collections, preserves rejected loans in `loan_quarantine`, and adds indexes. It refuses to overwrite existing assignment collections. Do not run the setup a second time after success.
-3. Refresh the database list in Compass. Confirm the raw and clean counts shown above. The raw JSON files in the data folder are also available for inspection; the setup script already inserts them, so do not import them again.
-4. Copy the [query and validation script](scripts/02_queries_and_validation.js) into the shell and run it. Inspect the validation, filters, projections, sort, counts, and cross-collection aggregations.
-5. Save actual shell outputs and optional screenshots in accordance with [the evidence checklist](results/README.md). Compare output against [expected results](results/EXPECTED_RESULTS.md).
+The preparation workflow retains the raw records and creates normalized collections. Category and member-type variants are standardized, numeric and date types are converted, duplicate business identifiers are identified, and loan dates and references are checked. Four invalid loan rows are isolated in a quarantine collection rather than discarded without explanation.
 
-If using installed mongosh instead, connect to the database using your personal URI, then use the scripts from the repository root:
+| Quality issue | Source count | Treatment |
+| --- | ---: | --- |
+| Duplicate loan ID | 1 | Quarantine duplicate |
+| Missing member ID | 1 | Quarantine incomplete record |
+| Invalid loan date range | 1 | Quarantine invalid range |
+| Broken book reference | 1 | Quarantine invalid reference |
+| Category spelling/case variants | 4 | Standardize |
+| Member-type variants | 2 | Standardize |
+| String publication year | 1 | Convert to integer |
+
+The independent source evaluation reconciles 28 input loan rows with 24 accepted rows and four quarantined rows. The reference clean snapshots are stored as Extended JSON.
+
+[Cleaning and validation report](docs/DATA_QUALITY.md) · [Raw records](data/) · [Reference cleaned data](data/cleaned/) · [Source-check output](results/source_check_output.txt)
+
+## MongoDB queries and findings
+
+| Query | MongoDB operations | Source-derived result |
+| --- | --- | --- |
+| Recent technology titles | Filter, projection, sorting | Three titles published from 2020 |
+| Active and returned loans | Count | 8 active, 16 returned |
+| Overdue loans and member details | Lookup, match, projection | Six overdue loans |
+| Borrowing by category | Lookup, group, sort | Technology: 14; fiction: 6; history: 4 |
+| Most borrowed books | Group, sort, limit, lookup | Introduction to Databases: 5 loans |
+
+The six overdue loans illustrate a priority list for follow-up. Technology accounts for 58.33% of the valid borrowing events. The results demonstrate how a librarian could review lending activity, but the synthetic dataset does not represent actual library demand.
+
+[Full analysis and reference outputs](results/EXPECTED_RESULTS.md)
+
+## Reproducible implementation
+
+The database is named `bdma075010_assignment1_library`. The implementation consists of a setup/cleaning script followed by a read-only query and validation script. Both can be reproduced in the embedded mongosh environment in MongoDB Compass or from the command line.
+
+| Sequence | Artefact | Function |
+| --- | --- | --- |
+| 1 | [01_create_and_clean.js](scripts/01_create_and_clean.js) | Create collections, insert source records, clean, quarantine and index |
+| 2 | [02_queries_and_validation.js](scripts/02_queries_and_validation.js) | Validate normalized data and demonstrate queries |
+| Reference | [check_source.py](scripts/check_source.py) | Independently reproduce source counts and analysis |
 
 ```bash
 mongosh "$MONGODB_URI" --file assignment1/scripts/01_create_and_clean.js
 mongosh "$MONGODB_URI" --file assignment1/scripts/02_queries_and_validation.js
 ```
 
-Keep the URI local; never commit credentials. The scripts explicitly select the assignment database.
+The setup script protects existing assignment collections from accidental overwriting. Connection credentials remain outside the repository. Source-level calculations and script syntax have been checked; a live MongoDB execution log is not yet included.
 
-## Key findings
+## Limitations
 
-- Four raw loan rows are excluded: one duplicate business ID, one invalid date range, one missing member ID and one nonexistent book ID.
-- Of 24 valid loans, 16 are returned and 8 are open; 6 open loans are overdue as of the fixed analysis date of 31 January 2026 (UTC). Follow up on those six.
-- Technology accounts for 14 of 24 borrowing events. Introduction to Databases is most borrowed (5 events). These figures illustrate how a librarian might prioritize collection review; synthetic counts do not establish real-world demand.
+This is a small synthetic dataset designed for database modeling and query demonstration. It does not distinguish physical book copies or model reservations, fees, or actual long-term borrowing demand.
 
-## Submission checklist
+**Reference:** [BDMA assignment guidelines](https://adityadua.com/BDMA/assignments.html).
 
-[Official BDMA assignment and submission guidelines](https://adityadua.com/BDMA/assignments.html). The assignment requires reproducible artefacts and actual query results, not screenshots alone. After completing the MongoDB execution, submit this individual repository link through the LMS. No dashboard is required for Assignment 1.
-
-| Requirement | Where demonstrated |
-| --- | --- |
-| Create and document synthetic data | [Raw data](data/), [generation rules](docs/DATABASE_DESIGN.md) |
-| Identify and explain relationships | [Design diagram](docs/DATABASE_DESIGN.md) |
-| Describe fields, validity and units | [Data dictionary](docs/DATA_DICTIONARY.md) |
-| Clean and validate, before/after evidence | [Cleaning log](docs/DATA_QUALITY.md), setup and validation scripts |
-| MongoDB basics and relationship-aware queries | [Query script](scripts/02_queries_and_validation.js), [expected results](results/EXPECTED_RESULTS.md) |
-
-AI tools were used in parts of the coursework to support research planning, query development, debugging, documentation and report drafting. Specific use is disclosed in the relevant assignment documentation. The student remains responsible for validating data and outputs, understanding the implementation, and being able to explain and defend the submitted work.
+**AI disclosure:** AI assistance was used for synthetic dataset design, query development, verification and documentation.

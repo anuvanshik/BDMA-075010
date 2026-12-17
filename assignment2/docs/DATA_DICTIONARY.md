@@ -9,7 +9,7 @@
 - Earliest recorded timestamp: 2025-01-01T11:27:51Z. Latest: 2026-04-01T12:15:32Z. These are observed record dates, not a documented extraction date.
 - Unit of observation: one customer review linked to an order, restaurant and customer.
 
-Do not redistribute the file unless its source licence permits it. The file is excluded from the public repository. Check the original dataset page and ensure Assignment 1 used a different dataset before submission.
+The original JSONL file is the source used for independent validation. The repository includes a CSV version; its redistribution permission and equivalence to the original file have not been confirmed. The Assignment 1 library dataset is distinct.
 
 ## Fields
 
@@ -23,7 +23,7 @@ Do not redistribute the file unless its source licence permits it. The file is e
 | `created_at` | String | ISO-8601 UTC review timestamp | 0 |
 | `comment` | String, optional | Written feedback; absent does not mean satisfied | 37,837 |
 
-The identifiers can logically link reviews to orders, restaurants and customers; only the reviews file was used. Foreign-key matches across separate collections have not been checked. Import the source values as-is so the queries can reproduce the independent results. Date strings are sufficient because both questions cover the full observed period.
+The identifiers can logically link reviews to orders, restaurants and customers; only the reviews file was used. Foreign-key matches across separate collections have not been checked. The analysis preserves source values to support reproducibility. Date strings are sufficient because both questions cover the full observed period.
 
 ## Quality checklist
 
@@ -39,6 +39,6 @@ The identifiers can logically link reviews to orders, restaurants and customers;
 | Non-missing comment texts | 89,663; nine distinct phrases |
 | Dates | 127,500 ISO-formatted strings |
 
-No cleaning transformation was required for these two questions. Do not fill in missing comments or discard those reviews: they are included in denominator counts for restaurant dissatisfaction, and the complaint shares explicitly exclude unwritten feedback. The limited vocabulary suggests possible generated/template-based feedback; its authenticity remains unverified.
+No cleaning transformation was required for these two questions. Missing comments are retained in the denominator for restaurant dissatisfaction and excluded from written-complaint shares. The limited vocabulary suggests possible generated/template-based feedback; its authenticity remains unverified.
 
 See the [source verification](../results/SOURCE_RESULTS.md) and [checker](../scripts/check_source.py).

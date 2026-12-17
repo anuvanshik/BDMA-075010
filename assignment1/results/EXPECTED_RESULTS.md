@@ -1,6 +1,6 @@
 # Expected results and interpretation
 
-The following were calculated from the synthetic records and generation rules. The [independent source-check script](../scripts/check_source.py) was executed; see its [actual output](source_check_output.txt). Live MongoDB output must be captured separately.
+The following were calculated from the synthetic records and generation rules. The [independent source-check script](../scripts/check_source.py) was executed; see its [actual output](source_check_output.txt). The tables are reference values; no live MongoDB execution log is included in this revision.
 
 ## Cleaning and validation
 

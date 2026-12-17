@@ -1,53 +1,75 @@
-# Assignment 2 — Food delivery review analytics
+# Assignment 2 — Food Delivery Review Analytics
 
-**Student:** Anuvanshika Sugandh (075010)  
-**Course:** BDMA / Database Management Systems  
-**Assessment:** Individual
+**Anuvanshika Sugandh (075010)**  
+BDMA — Two Business Problems Analysed with MongoDB
 
-## Purpose
+## Business context and objective
 
-Customer reviews can help a food delivery platform decide which restaurant partners need attention and which reported operational problems to address first. This assignment uses MongoDB to investigate two distinct management decisions.
+Customer reviews provide a way to identify restaurants requiring service improvement and to examine the types of complaints customers report across a food delivery platform. This assignment investigates two distinct management decisions using MongoDB aggregation pipelines.
 
-| Measure | Value |
+| Dataset metric | Value |
 | --- | ---: |
-| Reviews | 127,500 |
+| Review records | 127,500 |
 | Restaurant IDs | 306 |
 | Unique customer IDs | 50,216 |
-| Negative reviews (1–2 stars) | 12,789 |
+| Negative reviews (ratings 1–2) | 12,789 |
 | Platform negative-review rate | 10.03% |
 
-The period is January 2025–April 2026 (UTC). The source is the student-provided `reviews.jsonl`, reported to have been downloaded from Kaggle. The exact dataset page, licence and whether records are real or synthetic are unconfirmed. See [data dictionary and provenance](docs/DATA_DICTIONARY.md). Keep the dataset locally and confirm it differs from Assignment 1; it is not published here.
+The analysis covers review timestamps from 1 January 2025 to 1 April 2026 (UTC). One record represents a review associated with an order, restaurant and customer. The original JSON Lines file is the basis for the independent verification; a [CSV file](reviews_raw.csv) is included in the repository. The original dataset URL, licence and authenticity are unconfirmed. These limitations are recorded in the [data dictionary](docs/DATA_DICTIONARY.md). The review dataset is distinct from the synthetic library dataset in Assignment 1.
 
-## Business questions
+## Business problem 1: Restaurant quality management
 
-1. **Restaurant quality management:** Which restaurants should the partner quality manager prioritize based on the percentage of negative reviews?
-2. **Platform customer experience:** Which reported complaint categories should operations management prioritize across the platform?
+**Question:** Which restaurants should the partner quality manager prioritize for improvement based on their negative-review rates?
 
-The [analysis report](docs/ANALYSIS_REPORT.md) explains the metrics, logic, findings and recommendations. [Source-file results](results/SOURCE_RESULTS.md) provide independently calculated numerical checks.
+The rate is defined as reviews rated 1–2 divided by all reviews for a restaurant. Restaurants with at least 100 reviews qualify for the ranking; all 306 restaurants meet the threshold.
 
-## Repository contents
+| Restaurant | Total reviews | Negative reviews | Rate |
+| --- | ---: | ---: | ---: |
+| REST-1205 | 191 | 32 | 16.75% |
+| REST-1095 | 171 | 25 | 14.62% |
+| REST-1060 | 234 | 34 | 14.53% |
+| REST-1015 | 359 | 52 | 14.48% |
+| REST-1281 | 211 | 30 | 14.22% |
 
-| File | Purpose |
-| --- | --- |
-| [Analysis report](docs/ANALYSIS_REPORT.md) | Business questions, methods and managerial interpretation |
-| [Data dictionary](docs/DATA_DICTIONARY.md) | Provenance, field types, relationships and quality checks |
-| [MongoDB script](scripts/run_all.js) | Read-only validation and both analyses |
-| [Compass pipelines](queries/) | Runnable JSON arrays for each query and supporting chart |
-| [Independent source checker](scripts/check_source.py) | Recalculate results from original JSONL using Python 3 |
-| [Results](results/) | Source-file results, expected CSVs and execution instructions |
+The selected restaurants collectively have a 14.84% negative-review rate (173/1,166), above the platform benchmark of 10.03%. An audit of service quality, considering both dissatisfaction rate and complaint volume, is recommended.
 
-## Run the assignment
+[Restaurant priority aggregation](queries/01_restaurant_priority.json)
 
-1. In MongoDB Compass, select your own database or create one called `food_delivery_assignment2`.
-2. Use collection `reviews_raw`; import local `reviews.jsonl` with Add Data → Import JSON or CSV. The file is JSON Lines, with one document per line, not a JSON array.
-3. Confirm the document count is 127,500 before analysing. If already imported, do not import a second copy.
-4. Open Aggregations, switch to text mode, paste one JSON pipeline at a time, and run it. The two primary queries are [restaurant priority](queries/01_restaurant_priority.json) and [platform complaints](queries/02_platform_complaints.json). Run the benchmark and rating distribution for validation.
-5. To run all queries together in mongosh, select the correct database/collection and execute the script:
+## Business problem 2: Customer experience management
+
+**Question:** Which reported complaint categories should the platform prioritize to improve customer experience?
+
+Written negative reviews are grouped into complaint categories. Shares use 10,179 written negative reviews as the denominator; the remaining 2,610 negative reviews lack comments.
+
+| Complaint category | Reviews | Share |
+| --- | ---: | ---: |
+| Delivery and temperature | 4,069 | 39.97% |
+| Quality and value | 3,115 | 30.60% |
+| Order completeness | 2,995 | 29.42% |
+
+Investigating delivery timing and temperature control is the primary recommendation, followed by quality and packing processes. The comments do not establish root causes or causal effects.
+
+[Complaint aggregation](queries/02_platform_complaints.json)
+
+## Data validation and reproducibility
+
+Source-level checks reconcile 127,500 rating records and 12,789 negative reviews. Missing comments are retained for the overall dissatisfaction rate and excluded only from written-complaint shares. The independent verification was performed on the original JSONL; the uploaded CSV has not been independently reconciled.
+
+The original file is imported into a MongoDB collection named `reviews_raw` in the selected database. The JSON pipelines can be executed through Compass Aggregations; the consolidated read-only script performs validation and both analyses.
 
 ```bash
 mongosh "$MONGODB_URI" --file assignment2/scripts/run_all.js
 ```
 
-## Academic integrity and AI disclosure
+The URI selects the intended database, and credentials remain outside the repository. Independent source-file results are available; a captured live MongoDB execution log is not included in the current revision.
 
-AI tools were used in parts of the coursework to support research planning, query development, debugging, documentation and report drafting. Specific use is disclosed in the relevant assignment documentation. The student remains responsible for validating data and outputs, understanding the implementation, and being able to explain and defend the submitted work.
+| Artefact | Purpose |
+| --- | --- |
+| [Analysis report](docs/ANALYSIS_REPORT.md) | Detailed methods, findings, recommendations and limitations |
+| [Data dictionary](docs/DATA_DICTIONARY.md) | Provenance, fields, relationships and quality checks |
+| [MongoDB script](scripts/run_all.js) | Read-only validation and business analyses |
+| [Aggregation pipelines](queries/) | Individual Compass-ready JSON queries |
+| [Independent verification](scripts/check_source.py) | Reference calculations from original JSONL |
+| [Results](results/) | Source-derived outputs and reconciliation |
+
+**AI disclosure:** AI assistance was used for query development, verification and documentation.
