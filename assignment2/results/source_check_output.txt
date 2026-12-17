@@ -1,0 +1,19 @@
+SHA-256: 716c2535d1057591c1bca954935bf7162216eed0b6c6dc1edae51555c75b5a0b
+Documents: 127500 Unique IDs: {'_id': 127500, 'order_id': 127500, 'restaurant_id': 306, 'customer_id': 50216}
+Missing required fields: 0 Invalid ratings: 0
+Missing comments: 37837
+Date range: 2025-01-01T11:27:51Z 2026-04-01T12:15:32Z
+Rating distribution: {1: 6293, 2: 6496, 3: 12745, 4: 31903, 5: 70063}
+Platform negative reviews: 12789 (10.03%)
+Restaurant priority:
+REST-1205 191 32 16.75%
+REST-1095 171 25 14.62%
+REST-1060 234 34 14.53%
+REST-1015 359 52 14.48%
+REST-1281 211 30 14.22%
+Complaint categories:
+Delivery and temperature 4069 39.97%
+Quality and value 3115 30.60%
+Order completeness 2995 29.42%
+No comment 2610 N/A
+Reconciliation: PASS
