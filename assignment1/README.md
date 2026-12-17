@@ -14,7 +14,7 @@ This synthetic campus library database demonstrates how books, members and loans
 | Loans | 28 | 24 | One borrowing event |
 | Loan quarantine | — | 4 | One excluded raw loan row |
 
-The raw dataset contains deliberately introduced category/type/date/reference and duplicate issues. Clean collections preserve valid records and quarantine rejected rows. See [generation rules and schema](docs/DATABASE_DESIGN.md), [field dictionary](docs/DATA_DICTIONARY.md), and [quality report](docs/DATA_QUALITY.md).
+[Expected clean snapshots](data/cleaned/) are independently derived reference files in Extended JSON, not a MongoDB export. The raw dataset contains deliberately introduced category/type/date/reference and duplicate issues. Clean collections preserve valid records and quarantine rejected rows. See [generation rules and schema](docs/DATABASE_DESIGN.md), [field dictionary](docs/DATA_DICTIONARY.md), and [quality report](docs/DATA_QUALITY.md).
 
 To reproduce independent source checks, run `python assignment1/scripts/check_source.py` from the repository root. See [the captured source-check output](results/source_check_output.txt).
 
@@ -42,6 +42,8 @@ Keep the URI local; never commit credentials. The scripts explicitly select the 
 - Technology accounts for 14 of 24 borrowing events. Introduction to Databases is most borrowed (5 events). These figures illustrate how a librarian might prioritize collection review; synthetic counts do not establish real-world demand.
 
 ## Submission checklist
+
+[Official BDMA assignment and submission guidelines](https://adityadua.com/BDMA/assignments.html). The assignment requires reproducible artefacts and actual query results, not screenshots alone. After completing the MongoDB execution, submit this individual repository link through the LMS. No dashboard is required for Assignment 1.
 
 | Requirement | Where demonstrated |
 | --- | --- |

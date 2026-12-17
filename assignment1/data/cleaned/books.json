@@ -1,0 +1,122 @@
+[
+  {
+    "_id": "B001",
+    "title": "Introduction to Databases",
+    "category": "technology",
+    "publication_year": 2021,
+    "shelf": {
+      "aisle": "A",
+      "slot": 1
+    }
+  },
+  {
+    "_id": "B002",
+    "title": "Practical Python",
+    "category": "technology",
+    "publication_year": 2022,
+    "shelf": {
+      "aisle": "A",
+      "slot": 2
+    }
+  },
+  {
+    "_id": "B003",
+    "title": "Computer Networks",
+    "category": "technology",
+    "publication_year": 2020,
+    "shelf": {
+      "aisle": "A",
+      "slot": 3
+    }
+  },
+  {
+    "_id": "B004",
+    "title": "Data Structures",
+    "category": "technology",
+    "publication_year": 2019,
+    "shelf": {
+      "aisle": "A",
+      "slot": 4
+    }
+  },
+  {
+    "_id": "B005",
+    "title": "The Paper Garden",
+    "category": "fiction",
+    "publication_year": 2018,
+    "shelf": {
+      "aisle": "B",
+      "slot": 1
+    }
+  },
+  {
+    "_id": "B006",
+    "title": "Midnight Letters",
+    "category": "fiction",
+    "publication_year": 2023,
+    "shelf": {
+      "aisle": "B",
+      "slot": 2
+    }
+  },
+  {
+    "_id": "B007",
+    "title": "A Quiet Road",
+    "category": "fiction",
+    "publication_year": 2020,
+    "shelf": {
+      "aisle": "B",
+      "slot": 3
+    }
+  },
+  {
+    "_id": "B008",
+    "title": "The Hill Station",
+    "category": "fiction",
+    "publication_year": 2017,
+    "shelf": {
+      "aisle": "B",
+      "slot": 4
+    }
+  },
+  {
+    "_id": "B009",
+    "title": "Cities Through Time",
+    "category": "history",
+    "publication_year": 2018,
+    "shelf": {
+      "aisle": "C",
+      "slot": 1
+    }
+  },
+  {
+    "_id": "B010",
+    "title": "Modern India",
+    "category": "history",
+    "publication_year": 2021,
+    "shelf": {
+      "aisle": "C",
+      "slot": 2
+    }
+  },
+  {
+    "_id": "B011",
+    "title": "Trade and Empires",
+    "category": "history",
+    "publication_year": 2016,
+    "shelf": {
+      "aisle": "C",
+      "slot": 3
+    }
+  },
+  {
+    "_id": "B012",
+    "title": "Everyday History",
+    "category": "history",
+    "publication_year": 2024,
+    "shelf": {
+      "aisle": "C",
+      "slot": 4
+    }
+  }
+]

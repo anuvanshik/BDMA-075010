@@ -1,6 +1,6 @@
 # Data cleaning and validation
 
-Raw collections are preserved. The setup script normalizes recognized variants and writes separate clean collections, and quarantines rows with ambiguous or invalid loan information.
+Raw collections are preserved. [Expected cleaned versions](../data/cleaned/) are included for comparison; they were independently derived, not exported from MongoDB. The setup script normalizes recognized variants and writes separate clean collections, and quarantines rows with ambiguous or invalid loan information.
 
 | Quality issue | Before | Treatment | After |
 | --- | ---: | --- | ---: |

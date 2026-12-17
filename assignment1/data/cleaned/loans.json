@@ -1,0 +1,370 @@
+[
+  {
+    "_id": "L001",
+    "book_id": "B001",
+    "member_id": "M001",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-01T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-15T00:00:00Z"
+      },
+      "returned_at": null
+    }
+  },
+  {
+    "_id": "L002",
+    "book_id": "B002",
+    "member_id": "M002",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-02T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-16T00:00:00Z"
+      },
+      "returned_at": {
+        "$date": "2026-01-09T00:00:00Z"
+      }
+    }
+  },
+  {
+    "_id": "L003",
+    "book_id": "B003",
+    "member_id": "M003",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-03T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-17T00:00:00Z"
+      },
+      "returned_at": {
+        "$date": "2026-01-10T00:00:00Z"
+      }
+    }
+  },
+  {
+    "_id": "L004",
+    "book_id": "B004",
+    "member_id": "M004",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-04T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-18T00:00:00Z"
+      },
+      "returned_at": null
+    }
+  },
+  {
+    "_id": "L005",
+    "book_id": "B001",
+    "member_id": "M005",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-05T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-19T00:00:00Z"
+      },
+      "returned_at": {
+        "$date": "2026-01-12T00:00:00Z"
+      }
+    }
+  },
+  {
+    "_id": "L006",
+    "book_id": "B005",
+    "member_id": "M006",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-06T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-20T00:00:00Z"
+      },
+      "returned_at": {
+        "$date": "2026-01-13T00:00:00Z"
+      }
+    }
+  },
+  {
+    "_id": "L007",
+    "book_id": "B006",
+    "member_id": "M007",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-07T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-21T00:00:00Z"
+      },
+      "returned_at": null
+    }
+  },
+  {
+    "_id": "L008",
+    "book_id": "B002",
+    "member_id": "M008",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-08T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-22T00:00:00Z"
+      },
+      "returned_at": {
+        "$date": "2026-01-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "_id": "L009",
+    "book_id": "B001",
+    "member_id": "M001",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-09T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-23T00:00:00Z"
+      },
+      "returned_at": {
+        "$date": "2026-01-16T00:00:00Z"
+      }
+    }
+  },
+  {
+    "_id": "L010",
+    "book_id": "B007",
+    "member_id": "M002",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-10T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-24T00:00:00Z"
+      },
+      "returned_at": null
+    }
+  },
+  {
+    "_id": "L011",
+    "book_id": "B008",
+    "member_id": "M003",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-11T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-25T00:00:00Z"
+      },
+      "returned_at": {
+        "$date": "2026-01-18T00:00:00Z"
+      }
+    }
+  },
+  {
+    "_id": "L012",
+    "book_id": "B009",
+    "member_id": "M004",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-12T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-26T00:00:00Z"
+      },
+      "returned_at": {
+        "$date": "2026-01-19T00:00:00Z"
+      }
+    }
+  },
+  {
+    "_id": "L013",
+    "book_id": "B001",
+    "member_id": "M005",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-13T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-27T00:00:00Z"
+      },
+      "returned_at": null
+    }
+  },
+  {
+    "_id": "L014",
+    "book_id": "B002",
+    "member_id": "M006",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-14T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-28T00:00:00Z"
+      },
+      "returned_at": {
+        "$date": "2026-01-21T00:00:00Z"
+      }
+    }
+  },
+  {
+    "_id": "L015",
+    "book_id": "B010",
+    "member_id": "M007",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-15T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-29T00:00:00Z"
+      },
+      "returned_at": {
+        "$date": "2026-01-22T00:00:00Z"
+      }
+    }
+  },
+  {
+    "_id": "L016",
+    "book_id": "B011",
+    "member_id": "M008",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-16T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-30T00:00:00Z"
+      },
+      "returned_at": null
+    }
+  },
+  {
+    "_id": "L017",
+    "book_id": "B003",
+    "member_id": "M001",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-17T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-01-31T00:00:00Z"
+      },
+      "returned_at": {
+        "$date": "2026-01-24T00:00:00Z"
+      }
+    }
+  },
+  {
+    "_id": "L018",
+    "book_id": "B005",
+    "member_id": "M002",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-18T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-02-01T00:00:00Z"
+      },
+      "returned_at": {
+        "$date": "2026-01-25T00:00:00Z"
+      }
+    }
+  },
+  {
+    "_id": "L019",
+    "book_id": "B001",
+    "member_id": "M003",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-19T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-02-02T00:00:00Z"
+      },
+      "returned_at": null
+    }
+  },
+  {
+    "_id": "L020",
+    "book_id": "B012",
+    "member_id": "M004",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-20T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-02-03T00:00:00Z"
+      },
+      "returned_at": {
+        "$date": "2026-01-27T00:00:00Z"
+      }
+    }
+  },
+  {
+    "_id": "L021",
+    "book_id": "B004",
+    "member_id": "M005",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-21T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-02-04T00:00:00Z"
+      },
+      "returned_at": {
+        "$date": "2026-01-28T00:00:00Z"
+      }
+    }
+  },
+  {
+    "_id": "L022",
+    "book_id": "B006",
+    "member_id": "M006",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-22T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-02-05T00:00:00Z"
+      },
+      "returned_at": null
+    }
+  },
+  {
+    "_id": "L023",
+    "book_id": "B003",
+    "member_id": "M007",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-23T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-02-06T00:00:00Z"
+      },
+      "returned_at": {
+        "$date": "2026-01-30T00:00:00Z"
+      }
+    }
+  },
+  {
+    "_id": "L024",
+    "book_id": "B002",
+    "member_id": "M008",
+    "loan_period": {
+      "borrowed_at": {
+        "$date": "2026-01-24T00:00:00Z"
+      },
+      "due_at": {
+        "$date": "2026-02-07T00:00:00Z"
+      },
+      "returned_at": {
+        "$date": "2026-01-31T00:00:00Z"
+      }
+    }
+  }
+]
