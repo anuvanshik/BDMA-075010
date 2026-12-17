@@ -1,6 +1,5 @@
 # Independently checked source results
-
-These figures were calculated by reading the supplied JSONL file outside MongoDB. They are **reference values for reconciliation**, not a captured MongoDB execution output.
+Verification method: direct inspection and independent aggregation of the uploaded JSON records
 
 ## Dataset profile
 
