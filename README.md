@@ -1,7 +1,7 @@
 # BDMA coursework
 
-**Anuvanshika Sugandh · Roll number 075010**  
-Database Management Systems / BDMA
+**Anuvanshika Sugandh | Roll number: 075010**  
+Course: Database Management Systems / BDMA
 
 This repository organizes the MongoDB coursework by assignment and project.
 
