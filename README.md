@@ -13,5 +13,3 @@ This repository contains my individual MongoDB assignments, covering database de
 
 The individual assignments use distinct datasets. The associated data dictionaries, scripts, analytical reports and results are organized within their respective folders.
 
-**Reproducibility:** MongoDB connection credentials are excluded from version control.  
-**AI disclosure:** AI assistance was used for dataset design, query development and documentation.
