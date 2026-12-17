@@ -1,7 +1,7 @@
 # Assignment 1 — Campus Library Lending
 
-**Anuvanshika Sugandh (075010)**  
-BDMA — MongoDB Basics & Data Preparation
+**Anuvanshika Sugandh | 075010**  
+
 
 ## Background and objective
 
@@ -74,6 +74,5 @@ The setup script protects existing assignment collections from accidental overwr
 
 This is a small synthetic dataset designed for database modeling and query demonstration. It does not distinguish physical book copies or model reservations, fees, or actual long-term borrowing demand.
 
-**Reference:** [BDMA assignment guidelines](https://adityadua.com/BDMA/assignments.html).
 
-**AI disclosure:** AI assistance was used for synthetic dataset design, query development, verification and documentation.
+**AI disclosure:** AI tools were used in parts of the coursework to support research planning, query development, debugging, documentation and report drafting. Specific use is disclosed in the relevant assignment documentation. The student remains responsible for validating data and outputs, understanding the implementation, and being able to explain and defend the submitted work.
