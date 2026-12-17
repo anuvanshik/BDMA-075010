@@ -1,0 +1,72 @@
+[
+  {
+    "$group": {
+      "_id": "$restaurant_id",
+      "total_reviews": {
+        "$sum": 1
+      },
+      "negative_reviews": {
+        "$sum": {
+          "$cond": [
+            {
+              "$in": [
+                "$rating",
+                [
+                  1,
+                  2
+                ]
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      }
+    }
+  },
+  {
+    "$match": {
+      "total_reviews": {
+        "$gte": 100
+      }
+    }
+  },
+  {
+    "$set": {
+      "rate_raw": {
+        "$multiply": [
+          {
+            "$divide": [
+              "$negative_reviews",
+              "$total_reviews"
+            ]
+          },
+          100
+        ]
+      }
+    }
+  },
+  {
+    "$sort": {
+      "rate_raw": -1,
+      "_id": 1
+    }
+  },
+  {
+    "$limit": 5
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "restaurant": "$_id",
+      "total_reviews": 1,
+      "negative_reviews": 1,
+      "negative_rate": {
+        "$round": [
+          "$rate_raw",
+          2
+        ]
+      }
+    }
+  }
+]

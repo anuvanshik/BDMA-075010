@@ -1,0 +1,100 @@
+[
+  {
+    "$match": {
+      "rating": {
+        "$in": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": "$comment",
+      "count": {
+        "$sum": 1
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "complaint": {
+        "$switch": {
+          "branches": [
+            {
+              "case": {
+                "$eq": [
+                  "$_id",
+                  "Order was late and the food was cold."
+                ]
+              },
+              "then": "Delivery and temperature"
+            },
+            {
+              "case": {
+                "$eq": [
+                  "$_id",
+                  "Disappointing quality for the price."
+                ]
+              },
+              "then": "Quality and value"
+            },
+            {
+              "case": {
+                "$eq": [
+                  "$_id",
+                  "Missing items from the bag and no utensils included."
+                ]
+              },
+              "then": "Order completeness"
+            },
+            {
+              "case": {
+                "$in": [
+                  "$_id",
+                  [
+                    null,
+                    ""
+                  ]
+                ]
+              },
+              "then": "No comment"
+            }
+          ],
+          "default": "Other written feedback"
+        }
+      },
+      "count": 1
+    }
+  },
+  {
+    "$group": {
+      "_id": "$complaint",
+      "count": {
+        "$sum": "$count"
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "complaint": "$_id",
+      "count": 1
+    }
+  },
+  {
+    "$sort": {
+      "count": -1,
+      "complaint": 1
+    }
+  },
+  {
+    "$match": {
+      "complaint": {
+        "$ne": "No comment"
+      }
+    }
+  }
+]

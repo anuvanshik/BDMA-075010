@@ -1,0 +1,4 @@
+.env
+.env.*
+*.jsonl
+node_modules/
