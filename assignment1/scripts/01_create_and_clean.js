@@ -1,6 +1,5 @@
 // BDMA Assignment 1 — synthetic campus library.
-// Paste the entire script into Compass's embedded mongosh, or run with mongosh.
-// Creates a dedicated database. No existing data is deleted or overwritten.
+
 (function () {
   const library = db.getSiblingDB("bdma075010_assignment1_library");
   const names = ["raw_books", "raw_members", "raw_loans", "books", "members", "loans", "loan_quarantine"];
