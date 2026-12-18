@@ -1,4 +1,4 @@
-// Read-only validation and MongoDB basics for Assignment 1.
+
 (function () {
   const library = db.getSiblingDB("bdma075010_assignment1_library");
   if (library.loans.countDocuments({}) === 0) throw new Error("Run script 01 first.");
