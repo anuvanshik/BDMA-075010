@@ -1,4 +1,4 @@
-"""Independent check of the committed synthetic JSON, without connecting to MongoDB."""
+
 from collections import Counter
 from datetime import date
 from pathlib import Path
