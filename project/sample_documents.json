@@ -1,0 +1,75 @@
+{
+  "_note": "One sample document per collection, copied from the query output (S01 to S03). Personal-looking fields (names, email, phone, street, card digits) are left out or masked. The full dataset is not included because of its size (316,200 orders); download it from the Kaggle link in README.md.",
+  "Orders": {
+    "_id": "ORD-100001",
+    "card": { "brand": "Mastercard", "last4": "xxxx" },
+    "placed_at": "2025-01-06T20:29:49Z",
+    "status": "delivered",
+    "accepted_at": "2025-01-06T20:30:49Z",
+    "subtotal": 24.28,
+    "delivered_at": "2025-01-06T21:01:49Z",
+    "customer_id": "CUST-018051",
+    "courier_id": "COUR-2403",
+    "picked_up_at": "2025-01-06T20:49:49Z",
+    "delivery_fee": 3.99,
+    "tip": 1.14,
+    "payment_method": "card",
+    "platform": "android",
+    "total": 29.41,
+    "restaurant_id": "REST-1128",
+    "discount": 0,
+    "items": [
+      { "item_name": "Craft Cola", "line_total": 6.48, "unit_price": 3.24, "quantity": 2, "menu_item_id": "MENU-013138" },
+      { "item_name": "Spring Rolls", "line_total": 17.8, "unit_price": 8.9, "quantity": 2, "menu_item_id": "MENU-013127" }
+    ]
+  },
+  "Couriers": {
+    "_id": "COUR-1001",
+    "rating": 4.86,
+    "city": "Chicago",
+    "vehicle_type": "car",
+    "joined_date": "2023-05-30T00:00:00Z",
+    "is_active": true,
+    "full_name": "(omitted)"
+  },
+  "Customers": {
+    "_id": "CUST-010001",
+    "signup_date": "2024-05-30T00:00:00Z",
+    "loyalty_tier": "Silver",
+    "addresses": [ { "label": "home", "city": "San Francisco", "zip_code": "91529" } ],
+    "full_name": "(omitted)",
+    "email": "(omitted)",
+    "phone": "(omitted)"
+  },
+  "Restaurants": {
+    "_id": "REST-1001",
+    "price_level": 1,
+    "is_active": true,
+    "opening_hour": "09:00",
+    "closing_hour": "21:00",
+    "average_rating": 4.41,
+    "city": "New York",
+    "latitude": 40.698128,
+    "longitude": -74.003844,
+    "name": "Grace's Kitchen",
+    "cuisines": ["American", "Italian"]
+  },
+  "Restaurants Menu": {
+    "_id": "MENU-010001",
+    "category": "main",
+    "is_vegetarian": false,
+    "price": 23.2,
+    "restaurant_id": "REST-1001",
+    "item_name": "Spicy Tuna Roll",
+    "is_available": true
+  },
+  "Reviews": {
+    "_id": "REV-010001",
+    "rating": 5,
+    "order_id": "ORD-153447",
+    "restaurant_id": "REST-1051",
+    "created_at": "2025-09-27T00:43:15Z",
+    "comment": "Great packaging and super fast delivery.",
+    "customer_id": "CUST-027212"
+  }
+}
